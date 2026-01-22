@@ -21,7 +21,7 @@ class SslCommerzPaymentController extends Controller
 
     public function index(Request $request)
     {
-          dd($request->all());
+         
         # Here you have to receive all the order data to initate the payment.
         # Let's say, your oder transaction informations are saving in a table called "orders"
         # In "orders" table, order unique identity is "transaction_id". "status" field contain status of the transaction, "amount" is the order amount to be paid and "currency" is for storing Site Currency which will be checked with paid currency.
@@ -89,7 +89,7 @@ class SslCommerzPaymentController extends Controller
 
     }
 
-    public function payViaAjax(Request $request)
+    public function payVi1aAjax(Request $request)
     {
 
         dd($request->all());

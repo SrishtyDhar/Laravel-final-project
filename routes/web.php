@@ -7,7 +7,11 @@ use App\Http\Controllers\SslCommerzPaymentController;
 use App\Http\Controllers\Frontend\AddToCartController;
 use App\Http\Controllers\Backend\Product\ProductController;
 use App\Http\Controllers\Backend\Category\CategoryController;
+use App\Http\Controllers\Backend\Order\OrderController;
 use App\Http\Controllers\Backend\Profile\ProfileController as ProfileProfileController;
+use App\Http\Controllers\PdfController;
+
+Route::get('/generate-pdf/{id}', [PdfController::class, 'generatePdf'])->name('generate.pdf');
 
 Route::get('/', function () {
     return view('welcome');
@@ -56,7 +60,12 @@ Route::middleware('auth')->name('dashboard.')->prefix('/dashboard')->group(funct
     Route::get('/product-image-edit/{id}', [ProductController::class, 'productImageEdit'])->name('product.image.edit');
     Route::get('/product-image-delete/{id}', [ProductController::class, 'productImageDelete'])->name('product.image.delete');
     Route::put('/product-image-update/{id}', [ProductController::class, 'productImageUpdate'])->name('product.image.update');
-    
+
+    // Order
+     Route::get('/orders', [OrderController::class, 'index'])->name('dashboard.orders.index');
+     Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy');
+     Route::get('/dashboard/orders/{id}', [OrderController::class, 'view'])->name('dashboard.orders.view');
+
 });
 // ADD TO CART
 Route::get('/add-to-cart/{id}', [AddToCartController::class, 'addToCart'])->name('addto.cart');
@@ -65,18 +74,21 @@ Route::get('/checkout-form', [AddToCartController::class, 'CheckoutForm'])->name
 Route::post('/order-place', [AddToCartController::class, 'orderPlacement'])->name('order.placement');
 
 // FRONTEND
-Route::name('frontend.')->group(function(){
-    Route::get('/', [FrontendController::class ,'index'])->name('index');
-    Route::get('/shop', [FrontendController::class ,'shop'])->name('shop');
-    Route::get('/product-details', [FrontendController::class ,'productDetails'])->name('product.details');
+Route::name('frontend.')->group(function () {
+    Route::get('/', [FrontendController::class, 'index'])->name('index');
+    Route::get('/shop', [FrontendController::class, 'shop'])->name('shop');
+    Route::get('/product-details', [FrontendController::class, 'productDetails'])->name('product.details');
+
+    Route::post('/pay', [AddToCartController::class, 'payIndex'])->name('pay');
+    Route::post('/pay-via-ajax', [AddToCartController::class, 'payViaAjax']);
 });
 
 // SSLCOMMERZ Start
 Route::get('/example1', [SslCommerzPaymentController::class, 'exampleEasyCheckout']);
 Route::get('/example2', [SslCommerzPaymentController::class, 'exampleHostedCheckout']);
 
-Route::post('/pay', [SslCommerzPaymentController::class, 'index']);
-Route::post('/pay-via-ajax', [SslCommerzPaymentController::class, 'payViaAjax']);
+// Route::post('/pay', [SslCommerzPaymentController::class, 'index']);
+// Route::post('/pay-via-ajax', [SslCommerzPaymentController::class, 'payViaAjax']);
 
 Route::post('/success', [SslCommerzPaymentController::class, 'success']);
 Route::post('/fail', [SslCommerzPaymentController::class, 'fail']);

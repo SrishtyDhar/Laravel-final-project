@@ -12,16 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('orders', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email');
-            $table->string('phone');
-            $table->string('address');
-            $table->string('amount');
-            $table->string('status')->default('pending');
-            $table->string('transaction_id');
-            $table->string('currency');
-            $table->timestamps();
+            $table->increments('id'); // int(11) AUTO_INCREMENT PRIMARY KEY
+
+            $table->string('name', 255)->nullable();
+            $table->string('email', 30)->nullable();
+            $table->string('phone', 20)->nullable();
+
+            $table->double('amount')->nullable();
+            $table->text('address')->nullable();
+
+            $table->string('status', 10)->nullable();
+            $table->string('transaction_id', 255)->nullable();
+            $table->string('currency', 20)->nullable();
         });
     }
 

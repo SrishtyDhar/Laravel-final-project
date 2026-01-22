@@ -194,12 +194,6 @@
             Category
         </a>
 
-        <a href="/admin/orders">Orders</a>
-
-        <a href="/admin/customers">Customers</a>
-
-        <a href="/admin/settings">Settings</a>
-
         <!-- Products Dropdown -->
         <div class="dropdown">
             <button
@@ -225,7 +219,11 @@
                 </a>
                 <a href="{{ route('dashboard.product.image.show') }}"
                     class="{{ Route::is('dashboard.product.image.show') ? 'active' : '' }}">
-                    Show Images 
+                    Show Images
+                </a>
+                <a href="{{ route('dashboard.dashboard.orders.index') }}"
+                    class="{{ Route::is('dashboard.dashboard.orders.index') ? 'active' : '' }}">
+                    Orders
                 </a>
             </div>
         </div>
